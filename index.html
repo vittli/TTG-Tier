@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Glücksbringer – einfache Anleitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petrol:#04ADAD; --petrol-dark:#036b6b; --mint:#e2f5f4;
+    --ink:#1f2d33; --muted:#5b6b70; --paper:#fbf8f3; --card:#ffffff;
+    --coral:#f26b4f; --coral-soft:#fde3dc; --sun:#ffc947; --sun-soft:#fff4d6;
+    --line:#ddd5c8; --ok:#2e9d5b; --bad:#d6453d;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+  body::before{content:"";position:fixed;inset:-20vmax auto auto -20vmax;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,#04adad22,transparent 65%);z-index:-1}
+  body::after{content:"";position:fixed;inset:auto -15vmax -15vmax auto;width:50vmax;height:50vmax;border-radius:50%;background:radial-gradient(circle,#ffc94733,transparent 65%);z-index:-1}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 60px}
+  header.hero{padding:34px 0 14px}
+  .kicker{display:inline-block;background:var(--petrol);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  h1{font-size:clamp(28px,5.4vw,44px);line-height:1.1;margin:14px 0 8px;font-weight:900}
+  h1 span{color:var(--petrol-dark)}
+  .lead{font-size:18px;color:var(--muted);margin:0}
+  h2{font-size:clamp(22px,3.6vw,30px);margin:6px 0 4px;line-height:1.2;font-weight:900}
+  h3{font-size:19px;margin:22px 0 8px;font-weight:800}
+  p{margin:8px 0}
+
+  /* Navigation */
+  .nav-bar{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(6px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .progress-info{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px;gap:10px}
+  .progress{height:10px;border-radius:99px;background:#ebe4d8;overflow:hidden}
+  .progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--petrol),#36c9b8);border-radius:99px;transition:width .4s}
+  .dots{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin}
+  .dot{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);background:#fff;font:800 14px "Nunito",sans-serif;color:var(--muted);cursor:pointer;position:relative;transition:all .2s}
+  .dot:hover{border-color:var(--petrol)}
+  .dot.current{border-style:solid;border-color:var(--petrol);background:var(--petrol);color:#fff;transform:scale(1.08)}
+  .dot.done::after{content:"✓";position:absolute;right:-5px;top:-6px;width:17px;height:17px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;line-height:17px;text-align:center}
+
+  /* Step card */
+  .step{display:none;animation:fade .35s ease}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border-radius:var(--radius);padding:22px 22px 18px;margin-top:18px;box-shadow:0 2px 0 #0000000a,0 10px 30px -18px #1f2d3340;position:relative}
+  .card.stitched{outline:2px dashed var(--petrol);outline-offset:-9px}
+  .phase{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--petrol-dark);background:var(--mint);padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+  .stepnum{font-weight:900;color:var(--coral)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{background:var(--sun-soft);border:1px solid #f3dd9b;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:700}
+  ol.howto{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+  ol.howto>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:#faf7f1;border-radius:14px}
+  ol.howto>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--petrol);color:#fff;font-weight:900;text-align:center;line-height:28px;font-size:15px}
+  .box{border-radius:14px;padding:12px 14px 12px 48px;margin:14px 0;position:relative}
+  .box::before{position:absolute;left:14px;top:11px;font-size:20px}
+  .box.warn{background:var(--coral-soft)} .box.warn::before{content:"⚠️"}
+  .box.tip{background:var(--mint)} .box.tip::before{content:"💡"}
+  .box.why{background:var(--sun-soft)} .box.why::before{content:"❓"}
+  .box strong:first-child{display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .mini{background:#faf7f1;border-radius:16px;padding:14px}
+  .mini h4{margin:4px 0 6px;font-size:17px}
+  figure{margin:14px 0}
+  figure svg{width:100%;height:auto;display:block;background:#fff;border-radius:14px;border:1px solid var(--line)}
+  figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+
+  button.btn{font:800 15px "Nunito",sans-serif;border:none;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--petrol);color:#fff;transition:transform .1s,background .2s}
+  button.btn:hover{background:var(--petrol-dark)}
+  button.btn:active{transform:scale(.97)}
+  button.btn.ghost{background:#fff;color:var(--petrol-dark);border:2px solid var(--petrol)}
+  button.btn.coral{background:var(--coral)}
+  button.btn.small{padding:7px 13px;font-size:14px}
+  button.btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+
+  .checklist{list-style:none;padding:0;margin:8px 0}
+  .checklist li{margin:6px 0}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border-radius:12px;background:#faf7f1}
+  .checklist input{width:22px;height:22px;accent-color:var(--petrol);flex:0 0 auto;margin-top:2px}
+  .checklist input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--petrol)}
+
+  .done-toggle{display:flex;align-items:center;gap:10px;margin-top:22px;padding:14px;border-radius:14px;border:2px dashed var(--ok);font-weight:800;cursor:pointer;background:#f1faf4}
+  .done-toggle input{width:24px;height:24px;accent-color:var(--ok)}
+
+  .quiz{background:#f4f1ff;border-radius:16px;padding:14px 16px;margin:16px 0}
+  .quiz .q{font-weight:800;margin:0 0 8px}
+  .quiz .q::before{content:"🧠 Teste dich: ";color:#6750c4}
+  .quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:12px;border:2px solid #d9d2fb;background:#fff;font:600 16px "Nunito",sans-serif;cursor:pointer}
+  .quiz button.right{border-color:var(--ok);background:#e8f7ee}
+  .quiz button.wrong{border-color:var(--bad);background:#fdeceb}
+  .quiz .fb{font-weight:700;margin:6px 0 0;min-height:1em}
+
+  /* Ideengenerator */
+  .gen{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#e2f5f4,#fff4d6);border-radius:16px;padding:16px}
+  .gen .emoji{font-size:64px;line-height:1;width:84px;text-align:center}
+  .gen .txt{flex:1;min-width:200px}
+  .gen .txt b{font-size:22px}
+  .tag{display:inline-block;background:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;color:var(--petrol-dark);margin:4px 4px 0 0}
+
+  /* Zeichenfläche */
+  .sketch-wrap{position:relative;width:100%;aspect-ratio:2/1;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
+  .sketch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  #drawCanvas{cursor:crosshair}
+
+  /* Matratzenstich */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);justify-content:center;margin-top:6px}
+  .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+
+  /* Bewertung */
+  .rate-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+  .rate-row span{flex:1;min-width:200px;font-weight:600}
+  .rating{display:flex;gap:6px}
+  .rating button{font-size:22px;width:46px;height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;filter:grayscale(1);opacity:.6;transition:all .15s}
+  .rating button.sel{filter:none;opacity:1;border-color:var(--petrol);background:var(--mint);transform:scale(1.06)}
+  textarea{width:100%;min-height:74px;border-radius:12px;border:2px solid var(--line);padding:10px;font:16px "Nunito",sans-serif;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--petrol)}
+  .reflect label{display:block;font-weight:800;margin:14px 0 6px}
+
+  .overview{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .overview button{width:100%;text-align:left;border:none;background:#faf7f1;border-radius:12px;padding:10px 12px;font:600 15px "Nunito",sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center}
+  .overview button:hover{background:var(--mint)}
+  .overview b{background:var(--petrol);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:13px;flex:0 0 auto}
+
+  .stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+  .stepnav button{flex:1;max-width:260px}
+  .leit{font-size:20px;font-weight:800;background:var(--petrol);color:#fff;border-radius:16px;padding:16px 18px;margin:16px 0}
+  .leit small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+  table.crit{width:100%;border-collapse:collapse;font-size:16px}
+  table.crit td{padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
+  table.crit td:first-child{font-weight:800;width:38%;color:var(--petrol-dark)}
+  .fill-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:640px){.fill-opts{grid-template-columns:1fr}}
+  .fill-opts button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:700 15px "Nunito",sans-serif;cursor:pointer;text-align:center}
+  .fill-opts button.sel{border-color:var(--petrol);background:var(--mint)}
+  .fill-opts .big{font-size:30px;display:block}
+  #fillInfo{margin-top:10px}
+  .print-only{display:none}
+
+  @media print{
+    body{background:#fff;font-size:12pt}
+    body::before,body::after,.nav-bar,.stepnav,.btnrow,.gen button,.no-print,.dots{display:none!important}
+    .step{display:block!important;page-break-inside:avoid;break-inside:avoid-page}
+    .card{box-shadow:none;border:1px solid #ccc}
+    .print-only{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">Textiles Gestalten · Erfindung</span>
+    <h1>Mein <span>Glücksbringer</span>:<br>ein Stofftier in Tierform</h1>
+    <p class="lead">Du erfindest ein Tier. Dann nähst du es aus Stoff.</p>
+  </header>
+
+  <div class="nav-bar" id="stepTop">
+    <div class="progress-info"><span id="stepLabel">Start</span><span id="doneLabel">0 von 12 Schritten erledigt</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="dots" id="dots" role="tablist" aria-label="Schritte"></div>
+  </div>
+
+  <main>
+
+  <!-- ========== 0 START ========== -->
+  <section class="step" data-title="Start" data-phase="Los geht's">
+    <div class="card stitched">
+      <span class="phase">🚀 Los geht's</span>
+      <div class="leit"><small>Deine Aufgabe</small>Welches Tier bringt dir Glück? Du nähst es selbst!</div>
+
+      <h3>📋 Das muss dein Tier haben</h3>
+      <table class="crit">
+        <tr><td>Form</td><td>Man erkennt das Tier am Umriss.</td></tr>
+        <tr><td>Grösse</td><td><b>Mindestens 25 × 12 cm</b></td></tr>
+        <tr><td>Stoff</td><td>2 Lagen Trikot</td></tr>
+        <tr><td>Füllung</td><td>Watte, Granulat oder beides</td></tr>
+        <tr><td>Schmuck</td><td>Knöpfe, Stickfaden, Stoffreste</td></tr>
+      </table>
+
+      <h3>🧺 Das brauchst du</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check="m1"><span>Papier, Bleistift, Papierschere</span></label></li>
+        <li><label><input type="checkbox" data-check="m2"><span>2 Stücke Trikotstoff</span></label></li>
+        <li><label><input type="checkbox" data-check="m3"><span>Stecknadeln</span></label></li>
+        <li><label><input type="checkbox" data-check="m4"><span>Nadel und Heftfaden</span></label></li>
+        <li><label><input type="checkbox" data-check="m5"><span>Nähmaschine, Nähfaden</span></label></li>
+        <li><label><input type="checkbox" data-check="m6"><span>Stoffschere</span></label></li>
+        <li><label><input type="checkbox" data-check="m7"><span>Essstäbchen</span></label></li>
+        <li><label><input type="checkbox" data-check="m8"><span>Watte und/oder Granulat</span></label></li>
+        <li><label><input type="checkbox" data-check="m9"><span>Knöpfe, Stickfaden, Sticknadel</span></label></li>
+      </ul>
+
+      <h3>🗺️ Die Schritte</h3>
+      <ul class="overview" id="overview"></ul>
+      <div class="box tip"><strong>So geht's</strong>Klick dich durch. Hake ab, was fertig ist.</div>
+    </div>
+  </section>
+
+  <!-- ========== 1 IDEE ========== -->
+  <section class="step" data-title="Idee finden" data-phase="Entwerfen">
+    <div class="card">
+      <span class="phase">✏️ Entwerfen</span>
+      <h2><span class="stepnum">1</span> · Finde dein Tier</h2>
+      <p>Dein Tier ist flach. Wichtig ist der <b>Umriss</b>.</p>
+
+      <div class="grid2">
+        <div class="mini">
+          <h4>🔦 Schattenbild</h4>
+          <figure>
+            <svg viewBox="0 0 240 140" aria-label="Schattenbild eines Wals">
+              <rect width="240" height="140" fill="#fff4d6"/>
+              <circle cx="22" cy="24" r="10" fill="#ffc947"/>
+              <path d="M30 30 L70 52 M30 24 L72 34 M28 36 L64 66" stroke="#ffc947" stroke-width="2" stroke-linecap="round"/>
+              <path d="M50 82 C50 54 90 40 132 44 C168 47 188 60 196 70 L214 54 C219 50 224 54 221 60 L208 80 L222 98 C225 104 219 107 214 104 L196 90 C182 106 148 114 112 112 C72 110 50 102 50 82 Z" fill="#1f2d33"/>
+              <circle cx="80" cy="74" r="3.5" fill="#fff4d6"/>
+            </svg>
+          </figure>
+          <p>Das Tier <b>von der Seite</b>. Wie ein Schatten an der Wand.</p>
+          <p>👉 Halte ein Spielzeugtier vor eine Lampe. Zeichne den Schatten nach.</p>
+        </div>
+        <div class="mini">
+          <h4>🦅 Vogelperspektive</h4>
+          <figure>
+            <svg viewBox="0 0 240 140" aria-label="Schildkröte von oben">
+              <rect width="240" height="140" fill="#e2f5f4"/>
+              <g fill="#1f2d33">
+                <ellipse cx="72" cy="38" rx="15" ry="11" transform="rotate(-35 72 38)"/>
+                <ellipse cx="148" cy="38" rx="15" ry="11" transform="rotate(35 148 38)"/>
+                <ellipse cx="72" cy="104" rx="15" ry="11" transform="rotate(35 72 104)"/>
+                <ellipse cx="148" cy="104" rx="15" ry="11" transform="rotate(-35 148 104)"/>
+                <path d="M52 71 L36 66 L36 76 Z"/>
+                <ellipse cx="110" cy="71" rx="56" ry="43"/>
+                <circle cx="176" cy="71" r="17"/>
+              </g>
+              <g fill="none" stroke="#e2f5f4" stroke-width="2" opacity=".55"><path d="M90 46 L130 46 L144 71 L130 96 L90 96 L76 71 Z"/></g>
+              <circle cx="182" cy="64" r="2.8" fill="#e2f5f4"/><circle cx="182" cy="78" r="2.8" fill="#e2f5f4"/>
+            </svg>
+          </figure>
+          <p>Das Tier <b>von oben</b>. So sieht es ein Vogel.</p>
+          <p>👉 Falte ein Papier. Zeichne ein halbes Tier an den Falz. Schneide es aus.</p>
+        </div>
+      </div>
+
+      <h3>🎲 Keine Idee?</h3>
+      <div class="gen">
+        <div class="emoji" id="genEmoji">❓</div>
+        <div class="txt">
+          <b id="genName">Welches Tier?</b>
+          <div id="genTags"></div>
+          <p id="genTip" style="margin:6px 0 0">Klick auf «Würfeln».</p>
+        </div>
+        <button class="btn coral" id="genBtn">🎲 Würfeln</button>
+      </div>
+
+      <h3>📝 Aufgabe</h3>
+      <ol class="howto">
+        <li>Zeichne <b>3 Tiere</b> als Umriss.</li>
+        <li>Male sie dunkel aus.</li>
+        <li>Zeig sie jemandem. Welches Tier erkennt man sofort?</li>
+        <li>Wähle <b>ein</b> Tier.</li>
+      </ol>
+      <div class="box tip"><strong>Tipp</strong>Keine Augen oder Muster zeichnen. Die kommen am Schluss.</div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="1"> Ich habe mein Tier gewählt.</label>
+    </div>
+  </section>
+
+  <!-- ========== 2 FORM ========== -->
+  <section class="step" data-title="Form zeichnen" data-phase="Entwerfen">
+    <div class="card">
+      <span class="phase">✏️ Entwerfen</span>
+      <h2><span class="stepnum">2</span> · Zeichne die Papierform</h2>
+      <p>Probier es zuerst hier aus. 1 Kästchen = 1 cm.</p>
+
+      <div class="sketch-wrap no-print">
+        <canvas id="gridCanvas" width="1000" height="500"></canvas>
+        <canvas id="drawCanvas" width="1000" height="500" aria-label="Zeichenfläche"></canvas>
+      </div>
+      <div class="btnrow no-print">
+        <button class="btn small active" data-tool="pen">✏️ Stift</button>
+        <button class="btn small ghost" data-tool="eraser">🧽 Radierer</button>
+        <button class="btn small ghost" id="undoBtn">↩️ Zurück</button>
+        <button class="btn small ghost" id="clearBtn">🗑️ Löschen</button>
+        <button class="btn small ghost" id="saveBtn">💾 Speichern</button>
+      </div>
+
+      <ol class="howto">
+        <li>Zeichne dein Tier auf Papier. <b>Mindestens 25 × 12 cm.</b></li>
+        <li>Prüfe die Form mit der Liste.</li>
+        <li>Schneide die Form <b>genau auf der Linie</b> aus.</li>
+      </ol>
+
+      <h3>✅ Form-Check</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check="f1"><span>Mindestens <b>25 cm</b> lang und <b>12 cm</b> breit</span></label></li>
+        <li><label><input type="checkbox" data-check="f2"><span>Ohren, Beine, Schwanz: mindestens <b>2 cm</b> breit</span></label></li>
+        <li><label><input type="checkbox" data-check="f3"><span>Keine dünnen Spitzen</span></label></li>
+        <li><label><input type="checkbox" data-check="f4"><span>Eine <b>gerade Stelle</b> von 6 cm (für die Öffnung)</span></label></li>
+      </ul>
+      <div class="box why"><strong>Gut zu wissen</strong>Mit Füllung wird das Tier dicker – und etwas kleiner.</div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="2"> Meine Papierform ist fertig.</label>
+    </div>
+  </section>
+
+  <!-- ========== 3 STECKEN ========== -->
+  <section class="step" data-title="Stoff stecken" data-phase="Vorbereiten">
+    <div class="card">
+      <span class="phase">📌 Vorbereiten</span>
+      <h2><span class="stepnum">3</span> · Stecke die Form auf den Stoff</h2>
+      <div class="chips"><span class="chip">Trikot (2 Stück)</span><span class="chip">Papierform</span><span class="chip">Stecknadeln</span></div>
+
+      <div class="grid2">
+        <figure>
+          <svg viewBox="0 0 240 150" aria-label="Zwei Stofflagen rechts auf rechts">
+            <text x="120" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2d33">So liegen die Stoffe</text>
+            <rect x="30" y="34" width="180" height="10" rx="2" fill="#fff" stroke="#9aa5a8"/>
+            <text x="216" y="43" font-size="10" fill="#5b6b70">Papier</text>
+            <rect x="30" y="54" width="180" height="6" fill="#f9c6b8"/>
+            <rect x="30" y="60" width="180" height="6" fill="#f26b4f"/>
+            <rect x="30" y="76" width="180" height="6" fill="#f26b4f"/>
+            <rect x="30" y="82" width="180" height="6" fill="#f9c6b8"/>
+            <path d="M120 62 L120 80" stroke="#1f2d33" stroke-width="1.5" marker-end="url(#ah)" marker-start="url(#ah)"/>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2d33"/></marker></defs>
+            <text x="120" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#f26b4f">schöne Seiten zueinander</text>
+            <rect x="40" y="134" width="10" height="8" fill="#f26b4f"/><text x="54" y="141" font-size="9" fill="#5b6b70">schöne Seite</text>
+            <rect x="140" y="134" width="10" height="8" fill="#f9c6b8"/><text x="154" y="141" font-size="9" fill="#5b6b70">Rückseite</text>
+          </svg>
+        </figure>
+        <figure>
+          <svg viewBox="30 5 140 175" aria-label="Papierform mit Stecknadeln auf dem Stoff">
+            <rect x="30" y="5" width="140" height="175" fill="#f9c6b8"/>
+            <path data-cat="closed" fill="#fff" stroke="#9aa5a8" stroke-width="1.2"/>
+            <g stroke="#5b6b70" stroke-width="1.6" stroke-linecap="round">
+              <line x1="62" y1="132" x2="78" y2="128"/><line x1="138" y1="132" x2="122" y2="128"/>
+              <line x1="100" y1="156" x2="100" y2="140"/><line x1="100" y1="38" x2="100" y2="54"/>
+              <line x1="80" y1="60" x2="95" y2="64"/><line x1="120" y1="60" x2="105" y2="64"/>
+              <line x1="78" y1="100" x2="92" y2="104"/><line x1="122" y1="100" x2="108" y2="104"/>
+            </g>
+            <g fill="#f26b4f">
+              <circle cx="62" cy="132" r="3"/><circle cx="138" cy="132" r="3"/><circle cx="100" cy="156" r="3"/><circle cx="100" cy="38" r="3"/>
+              <circle cx="80" cy="60" r="3"/><circle cx="120" cy="60" r="3"/><circle cx="78" cy="100" r="3"/><circle cx="122" cy="100" r="3"/>
+            </g>
+          </svg>
+          <figcaption>Nadeln quer zum Rand</figcaption>
+        </figure>
+      </div>
+
+      <ol class="howto">
+        <li>Lege die 2 Stoffe aufeinander. <b>Die schönen Seiten schauen zueinander.</b></li>
+        <li>Streiche den Stoff glatt. Nicht ziehen.</li>
+        <li>Lege die Papierform darauf. Rundherum 2 cm Platz lassen.</li>
+        <li>Stecke Nadeln durch Papier und Stoff. Etwa alle 4 cm.</li>
+      </ol>
+
+      <div class="quiz">
+        <p class="q">Warum schauen die schönen Seiten zueinander?</p>
+        <button data-fb="Genau! Am Schluss drehst du das Tier um. Dann ist die schöne Seite aussen.">Weil ich das Tier später umdrehe.</button>
+        <button data-wrong data-fb="Nein. Denk ans Umdrehen!">Damit nichts rutscht.</button>
+        <button data-wrong data-fb="Doch! Sonst ist die schöne Seite am Schluss innen.">Das ist egal.</button>
+        <p class="fb"></p>
+      </div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="3"> Meine Form ist festgesteckt.</label>
+    </div>
+  </section>
+
+  <!-- ========== 4 HEFTEN ========== -->
+  <section class="step" data-title="Heften" data-phase="Vorbereiten">
+    <div class="card">
+      <span class="phase">📌 Vorbereiten</span>
+      <h2><span class="stepnum">4</span> · Hefte mit dem Vorstich</h2>
+      <div class="chips"><span class="chip">Nadel</span><span class="chip">Heftfaden</span></div>
+
+      <figure>
+        <svg id="basteSvg" viewBox="30 5 140 175" aria-label="Vorstich-Animation">
+          <rect x="30" y="5" width="140" height="175" fill="#f9c6b8"/>
+          <path data-cat="closed" fill="#fff" stroke="#9aa5a8" stroke-width="1.2"/>
+          <g transform="translate(100 92) scale(.74) translate(-100 -92)">
+            <path class="baste-path" data-cat="closed" fill="none" stroke="#04ADAD" stroke-width="1" stroke-dasharray="1.5 3" opacity=".55"/>
+            <g class="baste-stitches" stroke="#04ADAD" stroke-width="2.6" stroke-linecap="round" fill="none"></g>
+            <g class="needle" style="display:none"><line x1="0" y1="0" x2="9" y2="-14" stroke="#5b6b70" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="8.4" cy="-13" rx="1" ry="2" fill="none" stroke="#5b6b70" stroke-width=".7" transform="rotate(32 8.4 -13)"/></g>
+          </g>
+        </svg>
+        <figcaption>Türkis = Heftfaden</figcaption>
+      </figure>
+      <div class="btnrow" style="justify-content:center"><button class="btn small" id="basteBtn">▶️ Zeigen</button></div>
+
+      <ol class="howto">
+        <li>Fädle ein. Mach einen Knoten.</li>
+        <li>Beginne <b>1 cm innen</b> vom Papierrand.</li>
+        <li><b>Vorstich:</b> hinein – hinaus – hinein … Jeder Stich ca. 1 cm. Immer durch Papier und beide Stoffe.</li>
+        <li>Nähe einmal rundherum.</li>
+        <li>Am Ende <b>kein Knoten</b>. Faden hängen lassen.</li>
+        <li>Nimm die Stecknadeln heraus.</li>
+      </ol>
+      <div class="box why"><strong>Wozu?</strong>Der Heftfaden hält alles fest. Später ziehst du ihn wieder heraus.</div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="4"> Meine Heftnaht ist fertig.</label>
+    </div>
+  </section>
+
+  <!-- ========== 5 MASCHINE ========== -->
+  <section class="step" data-title="Nähmaschine" data-phase="Nähen">
+    <div class="card">
+      <span class="phase">🧵 Nähen</span>
+      <h2><span class="stepnum">5</span> · Nähe mit der Maschine</h2>
+      <div class="chips"><span class="chip">Nähmaschine</span><span class="chip">Nähfaden</span></div>
+
+      <figure>
+        <svg id="seamSvg" viewBox="30 5 140 185" aria-label="Maschinennaht mit Wendeöffnung">
+          <rect x="30" y="5" width="140" height="185" fill="#f9c6b8"/>
+          <g transform="translate(100 92) scale(.97) translate(-100 -92)">
+            <path data-cat="closed" fill="#fff" stroke="#9aa5a8" stroke-width="1"/>
+            <path class="baste-done" data-cat="closed" fill="none" stroke="#04ADAD" stroke-width="1.8" stroke-dasharray="6 4" transform="translate(100 92) scale(.74) translate(-100 -92)"/>
+          </g>
+          <path class="seam-path" data-cat="open" fill="none" stroke="#1f2d33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="lock lock-start" opacity="0"><path d="M88 160 L82 160 L88 160" stroke="#f26b4f" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="lock lock-end" opacity="0"><path d="M112 160 L118 160 L112 160" stroke="#f26b4f" stroke-width="4" stroke-linecap="round"/></g>
+          <circle class="foot" r="4" fill="#04ADAD" stroke="#fff" stroke-width="1.5" style="display:none"/>
+          <g>
+            <line x1="88" y1="166" x2="88" y2="172" stroke="#1f2d33" stroke-width="1"/>
+            <line x1="112" y1="166" x2="112" y2="172" stroke="#1f2d33" stroke-width="1"/>
+            <line x1="88" y1="169" x2="112" y2="169" stroke="#1f2d33" stroke-width="1"/>
+            <text x="100" y="182" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1f2d33">Öffnung 6 cm</text>
+          </g>
+        </svg>
+        <figcaption>Schwarz = Naht · Rot = vernähen</figcaption>
+      </figure>
+      <div class="btnrow" style="justify-content:center"><button class="btn small" id="seamBtn">▶️ Zeigen</button></div>
+
+      <ol class="howto">
+        <li>Markiere an einer geraden Stelle 6 cm. <b>Hier nicht nähen!</b></li>
+        <li>Beginne am Rand der Öffnung.</li>
+        <li><b>Vernähen:</b> 3 Stiche vor, 3 zurück. Dann weiter.</li>
+        <li>Nähe ganz nah am Papierrand. Langsam!</li>
+        <li>In Kurven: Nadel unten lassen. Füsschen hoch. Stoff drehen.</li>
+        <li>Am Ende wieder vernähen.</li>
+      </ol>
+      <div class="box warn"><strong>Achtung</strong>Finger weg von der Nadel. Stich nicht verstellen.</div>
+
+      <div class="quiz">
+        <p class="q">Wo lässt du die Öffnung?</p>
+        <button data-wrong data-fb="Nein. Eine Kurve kann man schlecht zunähen.">In einer Kurve</button>
+        <button data-wrong data-fb="Zu eng! Da passt das Tier nicht durch.">Im Ohr</button>
+        <button data-fb="Richtig! Gerade Stellen kann man gut zunähen.">An einer geraden Stelle</button>
+        <p class="fb"></p>
+      </div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="5"> Meine Naht ist fertig.</label>
+    </div>
+  </section>
+
+  <!-- ========== 6 ENTFERNEN ========== -->
+  <section class="step" data-title="Heftfaden weg" data-phase="Nähen">
+    <div class="card">
+      <span class="phase">🧵 Nähen</span>
+      <h2><span class="stepnum">6</span> · Nimm Heftfaden und Papier weg</h2>
+      <ol class="howto">
+        <li>Schneide den Knoten vom Heftfaden ab.</li>
+        <li>Zieh den Heftfaden heraus.</li>
+        <li>Nimm das Papier weg.</li>
+        <li><b>Prüfe:</b> Ist die Naht überall zu?</li>
+      </ol>
+      <div class="box tip"><strong>Ein Loch?</strong>Nähe es jetzt mit der Maschine zu.</div>
+      <label class="done-toggle"><input type="checkbox" data-done="6"> Faden und Papier sind weg.</label>
+    </div>
+  </section>
+
+  <!-- ========== 7 AUSSCHNEIDEN ========== -->
+  <section class="step" data-title="Ausschneiden" data-phase="Nähen">
+    <div class="card">
+      <span class="phase">🧵 Nähen</span>
+      <h2><span class="stepnum">7</span> · Schneide das Tier aus</h2>
+      <div class="chips"><span class="chip">Stoffschere</span></div>
+
+      <figure>
+        <svg id="cutSvg" viewBox="34 4 132 166" aria-label="Ausschneiden mit Nahtzugabe">
+          <rect x="34" y="4" width="132" height="166" fill="#fff"/>
+          <path data-cat="closed" fill="#f9c6b8" stroke="#1f2d33" stroke-width="13.5" stroke-linejoin="round"/>
+          <path data-cat="closed" fill="#f9c6b8" stroke="#f9c6b8" stroke-width="11.5" stroke-linejoin="round"/>
+          <path data-cat="closed" fill="none" stroke="#1f2d33" stroke-width="1.2" stroke-dasharray="2.5 1.2"/>
+          <g class="clips" stroke-linecap="round">
+            <g stroke="#d6453d" stroke-width="1.6">
+              <line x1="77.5" y1="83" x2="82.3" y2="82.4"/>
+              <line x1="122.5" y1="83" x2="117.7" y2="82.4"/>
+              <line x1="90" y1="28" x2="90" y2="32.3"/>
+              <line x1="110" y1="28" x2="110" y2="32.3"/>
+            </g>
+            <g stroke="#ff9f1c" stroke-width="1.8">
+              <line x1="64.5" y1="19.5" x2="73" y2="13"/>
+              <line x1="135.5" y1="19.5" x2="127" y2="13"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption>Gestrichelt = Naht · Schwarz = hier schneiden</figcaption>
+      </figure>
+      <div class="legend"><span><i style="background:#d6453d"></i>einschneiden</span><span><i style="background:#ff9f1c"></i>Spitze schräg abschneiden</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn small ghost" id="clipBtn">👁️ Einschnitte zeigen</button></div>
+
+      <ol class="howto">
+        <li>Schneide rundherum aus. <b>5 mm neben der Naht.</b></li>
+        <li>Bei der Öffnung: 1 cm stehen lassen.</li>
+        <li><b>Rote Stellen:</b> einschneiden. Bis kurz vor die Naht.</li>
+        <li><b>Orange Stellen:</b> Spitze schräg abschneiden.</li>
+      </ol>
+      <div class="box warn"><strong>Achtung</strong>Nie in die Naht schneiden!</div>
+
+      <div class="quiz">
+        <p class="q">Warum schneidest du ein?</p>
+        <button data-wrong data-fb="Nein. Es geht nicht ums Sparen.">Um Stoff zu sparen.</button>
+        <button data-fb="Genau! Sonst wird die Form schief und wellig.">Damit die Form nach dem Umdrehen schön glatt ist.</button>
+        <button data-wrong data-fb="Nein. Die Füllung kommt durch die Öffnung.">Damit die Füllung hineingeht.</button>
+        <p class="fb"></p>
+      </div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="7"> Mein Tier ist ausgeschnitten.</label>
+    </div>
+  </section>
+
+  <!-- ========== 8 WENDEN ========== -->
+  <section class="step" data-title="Umdrehen" data-phase="Fertigstellen">
+    <div class="card">
+      <span class="phase">🧸 Fertigstellen</span>
+      <h2><span class="stepnum">8</span> · Dreh das Tier um</h2>
+      <div class="chips"><span class="chip">Essstäbchen</span></div>
+      <figure>
+        <svg viewBox="0 0 260 110" aria-label="Umdrehen">
+          <rect width="260" height="110" fill="#fff"/>
+          <g transform="translate(-22 0) scale(.6)"><path data-cat="closed" fill="#f9c6b8" stroke="#1f2d33" stroke-width="1.5" stroke-dasharray="3 2" transform="translate(40 10)"/></g>
+          <text x="58" y="104" text-anchor="middle" font-size="10" fill="#5b6b70">vorher</text>
+          <path d="M108 55 C125 35 145 35 160 55" fill="none" stroke="#04ADAD" stroke-width="3" marker-end="url(#ah2)"/>
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#04ADAD"/></marker></defs>
+          <text x="134" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#036b6b">umdrehen</text>
+          <g transform="translate(118 0) scale(.6)"><path data-cat="closed" fill="#f26b4f" stroke="#c94f36" stroke-width="2" transform="translate(40 10)"/></g>
+          <text x="202" y="104" text-anchor="middle" font-size="10" fill="#5b6b70">nachher</text>
+        </svg>
+      </figure>
+      <ol class="howto">
+        <li>Schieb zuerst Ohren und Beine nach innen.</li>
+        <li>Zieh das ganze Tier durch die Öffnung.</li>
+        <li>Drück alles mit dem Stäbchen von innen heraus. Sanft!</li>
+      </ol>
+      <div class="box tip"><strong>Es klemmt?</strong>Nicht reissen. Stück für Stück schieben – wie bei einer Socke.</div>
+      <label class="done-toggle"><input type="checkbox" data-done="8"> Mein Tier ist umgedreht.</label>
+    </div>
+  </section>
+
+  <!-- ========== 9 STOPFEN ========== -->
+  <section class="step" data-title="Stopfen" data-phase="Fertigstellen">
+    <div class="card">
+      <span class="phase">🧸 Fertigstellen</span>
+      <h2><span class="stepnum">9</span> · Stopfe dein Tier</h2>
+      <p>Womit füllst du? Tippe an:</p>
+      <div class="fill-opts" id="fillOpts">
+        <button data-fill="watte"><span class="big">☁️</span>Watte</button>
+        <button data-fill="granulat"><span class="big">🫘</span>Granulat</button>
+        <button data-fill="mix"><span class="big">⚖️</span>Beides</button>
+      </div>
+      <div id="fillInfo" class="mini" style="display:none"></div>
+      <div class="box tip"><strong>Wie fest?</strong>Überall gleich fest. Keine Klumpen.</div>
+      <label class="done-toggle"><input type="checkbox" data-done="9"> Mein Tier ist gestopft.</label>
+    </div>
+  </section>
+
+  <!-- ========== 10 MATRATZENSTICH ========== -->
+  <section class="step" data-title="Matratzenstich" data-phase="Fertigstellen">
+    <div class="card">
+      <span class="phase">🧸 Fertigstellen</span>
+      <h2><span class="stepnum">10</span> · Nähe die Öffnung zu</h2>
+      <p>Mit dem <b>Matratzenstich</b>. Man sieht ihn am Schluss kaum.</p>
+      <div class="chips"><span class="chip">Nadel</span><span class="chip">Faden in Stofffarbe</span></div>
+
+      <figure>
+        <svg id="ladderSvg" viewBox="0 0 320 160" aria-label="Matratzenstich-Animation"></svg>
+        <figcaption id="ladderCap">Die zwei Ränder der Öffnung</figcaption>
+      </figure>
+      <div class="legend"><span><i style="background:#04ADAD"></i>Faden sichtbar</span><span><i style="background:repeating-linear-gradient(90deg,#036b6b 0 4px,transparent 4px 7px)"></i>Faden versteckt</span></div>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn small" id="ladderNext">➕ Stich</button>
+        <button class="btn small coral" id="ladderPull">🪢 Anziehen</button>
+        <button class="btn small ghost" id="ladderReset">↺ Neu</button>
+      </div>
+
+      <ol class="howto">
+        <li>Fädle ein. Mach einen Knoten.</li>
+        <li>Falte die Ränder der Öffnung nach innen.</li>
+        <li>Stich <b>von innen</b> heraus. So ist der Knoten versteckt.</li>
+        <li>Stich gegenüber in die Kante. 4 mm weiter wieder heraus.</li>
+        <li>Wieder <b>gerade hinüber</b>. Immer abwechselnd – wie eine Leiter.</li>
+        <li>Nach 5 Stichen: <b>Faden anziehen</b>. Die Öffnung geht zu!</li>
+        <li>Am Ende: Knoten machen. Nadel durchs Tier stechen. Faden abschneiden.</li>
+      </ol>
+
+      <div class="quiz">
+        <p class="q">Wo stichst du ein?</p>
+        <button data-wrong data-fb="Nein. Dann sieht man die Stiche.">Irgendwo vorne</button>
+        <button data-fb="Richtig! So wird die Naht fast unsichtbar.">In der Kante, immer abwechselnd</button>
+        <button data-wrong data-fb="Nein. So sieht man den Faden.">Um den Rand herum</button>
+        <p class="fb"></p>
+      </div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="10"> Die Öffnung ist zu.</label>
+    </div>
+  </section>
+
+  <!-- ========== 11 VERZIEREN ========== -->
+  <section class="step" data-title="Verzieren" data-phase="Verzieren">
+    <div class="card">
+      <span class="phase">✨ Verzieren</span>
+      <h2><span class="stepnum">11</span> · Verziere dein Tier</h2>
+      <div class="chips"><span class="chip">Knöpfe</span><span class="chip">Stickfaden</span><span class="chip">Stoffreste</span></div>
+
+      <div class="grid2">
+        <div class="mini">
+          <h4>〰️ Rückstich</h4>
+          <svg viewBox="0 0 200 50" style="width:100%;background:#fff;border-radius:10px"><path d="M20 30 C50 10 80 45 110 25 S170 15 185 28" fill="none" stroke="#f26b4f" stroke-width="3" stroke-dasharray="14 2" stroke-linecap="round"/></svg>
+          <p>Für Linien: Mund, Schnurrhaare</p>
+        </div>
+        <div class="mini">
+          <h4>⚫ Knötchenstich</h4>
+          <svg viewBox="0 0 200 50" style="width:100%;background:#fff;border-radius:10px"><g fill="#1f2d33"><circle cx="40" cy="25" r="5"/><circle cx="80" cy="25" r="5"/><circle cx="120" cy="25" r="5"/><circle cx="160" cy="25" r="5"/></g></svg>
+          <p>Für Punkte: Augen</p>
+        </div>
+        <div class="mini">
+          <h4>🟫 Plattstich</h4>
+          <svg viewBox="0 0 200 50" style="width:100%;background:#fff;border-radius:10px"><g stroke="#04ADAD" stroke-width="2.6" stroke-linecap="round"><line x1="80" y1="14" x2="80" y2="36"/><line x1="86" y1="12" x2="86" y2="38"/><line x1="92" y1="10" x2="92" y2="40"/><line x1="98" y1="10" x2="98" y2="40"/><line x1="104" y1="10" x2="104" y2="40"/><line x1="110" y1="12" x2="110" y2="38"/><line x1="116" y1="14" x2="116" y2="36"/></g></svg>
+          <p>Für Flächen: Nase</p>
+        </div>
+        <div class="mini">
+          <h4>🔘 Knöpfe & Stoff</h4>
+          <svg viewBox="0 0 200 50" style="width:100%;background:#fff;border-radius:10px"><circle cx="60" cy="25" r="14" fill="#ffc947"/><g fill="#fff"><circle cx="55" cy="20" r="2.2"/><circle cx="65" cy="20" r="2.2"/><circle cx="55" cy="30" r="2.2"/><circle cx="65" cy="30" r="2.2"/></g><path d="M120 12 C140 4 160 14 158 28 C156 42 132 46 120 36 C110 28 108 18 120 12 Z" fill="#04ADAD"/></svg>
+          <p>Für Augen und Flecken. <b>Gut festnähen.</b></p>
+        </div>
+      </div>
+
+      <ol class="howto">
+        <li>Zeichne zuerst mit Bleistift vor.</li>
+        <li>Beginne mit dem Gesicht.</li>
+        <li>Was ist die <b>Glücks-Kraft</b> deines Tieres? Zeig sie mit Farbe oder Muster.</li>
+      </ol>
+
+      <label class="done-toggle"><input type="checkbox" data-done="11"> Mein Tier ist verziert.</label>
+    </div>
+  </section>
+
+  <!-- ========== 12 RÜCKBLICK ========== -->
+  <section class="step" data-title="Rückblick" data-phase="Rückblick">
+    <div class="card stitched">
+      <span class="phase">🏆 Rückblick</span>
+      <h2><span class="stepnum">12</span> · Geschafft!</h2>
+      <p>Wie gut ist es gelungen? 😕 noch nicht · 🙂 gut · 🤩 super</p>
+
+      <div id="ratings">
+        <div class="rate-row"><span>Man erkennt mein Tier.</span><div class="rating" data-crit="r1"></div></div>
+        <div class="rate-row"><span>Es ist mindestens 25 × 12 cm gross.</span><div class="rating" data-crit="r2"></div></div>
+        <div class="rate-row"><span>Die Naht hat keine Löcher.</span><div class="rating" data-crit="r3"></div></div>
+        <div class="rate-row"><span>Es ist gleichmässig gestopft.</span><div class="rating" data-crit="r4"></div></div>
+        <div class="rate-row"><span>Die Öffnung sieht man kaum.</span><div class="rating" data-crit="r5"></div></div>
+        <div class="rate-row"><span>Die Verzierung passt.</span><div class="rating" data-crit="r6"></div></div>
+      </div>
+
+      <div class="reflect">
+        <label for="t1">🐾 Mein Tier heisst … Es bringt Glück für …</label>
+        <textarea id="t1" data-text="t1"></textarea>
+        <label for="t2">🌟 Das ist mir gut gelungen:</label>
+        <textarea id="t2" data-text="t2"></textarea>
+        <label for="t3">🔁 Nächstes Mal mache ich anders:</label>
+        <textarea id="t3" data-text="t3"></textarea>
+      </div>
+      <div class="btnrow no-print">
+        <button class="btn" onclick="window.print()">🖨️ Drucken</button>
+        <button class="btn ghost" id="resetAll">↺ Alles löschen</button>
+      </div>
+
+      <label class="done-toggle"><input type="checkbox" data-done="12"> Mein Rückblick ist fertig.</label>
+    </div>
+  </section>
+
+  <div class="stepnav">
+    <button class="btn ghost" id="prevBtn">← Zurück</button>
+    <button class="btn" id="nextBtn">Weiter →</button>
+  </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* ---------- Katzen-Form (Beispiel für alle Abbildungen) ---------- */
+  var CAT = "M88 160 L72 160 C56 160 52 140 58 122 C63 104 74 92 84 82 C74 74 70 60 74 48 L72 20 L90 34 C96 32 104 32 110 34 L128 20 L126 48 C130 60 126 74 116 82 C126 92 137 104 142 122 C148 140 144 160 128 160 L112 160";
+  document.querySelectorAll('[data-cat]').forEach(function(el){
+    el.setAttribute('d', el.getAttribute('data-cat') === 'open' ? CAT : CAT + ' Z');
+  });
+
+  /* ---------- Speicher ---------- */
+  var KEY = 'gluecksbringer-anleitung-einfach-v1';
+  var state = {done:{}, checks:{}, rating:{}, texts:{}, fill:null, current:0};
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) for (var k in s) state[k] = s[k]; } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  /* ---------- Navigation ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var TOTAL = steps.length - 1;
+  var dotsEl = document.getElementById('dots');
+  var overview = document.getElementById('overview');
+  steps.forEach(function(sec, i){
+    var b = document.createElement('button');
+    b.className = 'dot'; b.textContent = i === 0 ? '★' : i;
+    b.title = sec.dataset.title; b.setAttribute('aria-label', (i===0?'Start':'Schritt '+i)+': '+sec.dataset.title);
+    b.addEventListener('click', function(){ go(i, true); });
+    dotsEl.appendChild(b);
+    if (i > 0) {
+      var li = document.createElement('li');
+      var ob = document.createElement('button');
+      ob.innerHTML = '<b>'+i+'</b><span>'+sec.dataset.title+'</span>';
+      ob.addEventListener('click', function(){ go(i, true); });
+      li.appendChild(ob); overview.appendChild(li);
+    }
+  });
+  var entered = {};
+  function go(i, scroll){
+    i = Math.max(0, Math.min(steps.length-1, i));
+    state.current = i; save();
+    steps.forEach(function(s, k){ s.classList.toggle('active', k === i); });
+    var dots = dotsEl.children;
+    for (var k=0;k<dots.length;k++){ dots[k].classList.toggle('current', k===i); }
+    if (dots[i] && dots[i].scrollIntoView) { try { dots[i].scrollIntoView({block:'nearest', inline:'center'}); } catch(e){} }
+    document.getElementById('stepLabel').textContent = i===0 ? 'Start' : 'Schritt '+i+' von '+TOTAL+' · '+steps[i].dataset.title;
+    document.getElementById('prevBtn').style.visibility = i===0 ? 'hidden' : 'visible';
+    var nb = document.getElementById('nextBtn');
+    nb.style.visibility = i===steps.length-1 ? 'hidden' : 'visible';
+    nb.textContent = i===0 ? 'Los geht’s →' : 'Weiter →';
+    if (scroll) { var top = document.querySelector('header.hero').offsetHeight; window.scrollTo({top: top, behavior:'smooth'}); }
+    onEnter(i);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function(){ go(state.current-1, true); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ go(state.current+1, true); });
+  document.addEventListener('keydown', function(e){
+    if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight') go(state.current+1, true);
+    if (e.key === 'ArrowLeft') go(state.current-1, true);
+  });
+
+  function updateProgress(){
+    var n = 0; for (var i=1;i<=TOTAL;i++) if (state.done[i]) n++;
+    document.getElementById('progressFill').style.width = (n/TOTAL*100)+'%';
+    document.getElementById('doneLabel').textContent = n+' von '+TOTAL+' Schritten erledigt';
+    var dots = dotsEl.children;
+    for (var k=1;k<dots.length;k++) dots[k].classList.toggle('done', !!state.done[k]);
+  }
+
+  /* ---------- Checkboxen ---------- */
+  document.querySelectorAll('[data-done]').forEach(function(cb){
+    var id = cb.dataset.done; cb.checked = !!state.done[id];
+    cb.addEventListener('change', function(){ state.done[id] = cb.checked; save(); updateProgress(); });
+  });
+  document.querySelectorAll('[data-check]').forEach(function(cb){
+    var id = cb.dataset.check; cb.checked = !!state.checks[id];
+    cb.addEventListener('change', function(){ state.checks[id] = cb.checked; save(); });
+  });
+
+  /* ---------- Quiz ---------- */
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var fb = q.querySelector('.fb');
+    q.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        q.querySelectorAll('button').forEach(function(x){ x.classList.remove('right','wrong'); });
+        var wrong = b.hasAttribute('data-wrong');
+        b.classList.add(wrong ? 'wrong' : 'right');
+        fb.textContent = (wrong ? '✗ ' : '✓ ') + b.dataset.fb;
+        fb.style.color = wrong ? 'var(--bad)' : 'var(--ok)';
+      });
+    });
+  });
+
+  /* ---------- Ideengenerator ---------- */
+  var ANIMALS = [
+    {n:'Schildkröte', e:'🐢', v:'von oben', t:'Ovaler Panzer, dicke Beine.'},
+    {n:'Wal', e:'🐋', v:'Schattenbild', t:'Runder Bauch, breite Flosse.'},
+    {n:'Katze', e:'🐈', v:'Schattenbild', t:'Sitzend. Ohren nicht zu spitz.'},
+    {n:'Igel', e:'🦔', v:'Schattenbild', t:'Stacheln als grosse Wellen.'},
+    {n:'Marienkäfer', e:'🐞', v:'von oben', t:'Runder Körper. Punkte später sticken.'},
+    {n:'Elefant', e:'🐘', v:'Schattenbild', t:'Rüssel und Beine breit zeichnen.'},
+    {n:'Eule', e:'🦉', v:'Schattenbild', t:'Eiform mit zwei Ohren.'},
+    {n:'Pinguin', e:'🐧', v:'Schattenbild', t:'Bauchig wie ein Tropfen.'},
+    {n:'Frosch', e:'🐸', v:'von oben', t:'Dicke, runde Beine.'},
+    {n:'Maus', e:'🐭', v:'von oben', t:'Tropfenform, runde Ohren.'},
+    {n:'Fisch', e:'🐠', v:'Schattenbild', t:'Ovaler Körper, runde Flossen.'},
+    {n:'Hase', e:'🐇', v:'Schattenbild', t:'Ohren mindestens 2 cm breit!'},
+    {n:'Dino', e:'🦕', v:'Schattenbild', t:'Hals und Schwanz breit zeichnen.'},
+    {n:'Robbe', e:'🦭', v:'Schattenbild', t:'Liegend wie eine Banane.'},
+    {n:'Schnecke', e:'🐌', v:'Schattenbild', t:'Rundes Haus. Spirale später sticken.'},
+    {n:'Fuchs', e:'🦊', v:'von oben', t:'Eingerollt beim Schlafen.'},
+    {n:'Huhn', e:'🐔', v:'Schattenbild', t:'Runder Körper, dicker Kamm.'},
+    {n:'Bär', e:'🐻', v:'Schattenbild', t:'Sitzend, runder Bauch.'}
+  ];
+  var LUCK = ['macht Mut bei Prüfungen','hilft beim Einschlafen','bringt Glück im Sport','tröstet dich','macht gute Laune','hilft beim Lernen','begleitet dich auf Reisen'];
+  var lastIdx = -1;
+  document.getElementById('genBtn').addEventListener('click', function(){
+    var spins = 0, timer = setInterval(function(){
+      var i; do { i = Math.floor(Math.random()*ANIMALS.length); } while (i === lastIdx);
+      lastIdx = i;
+      document.getElementById('genEmoji').textContent = ANIMALS[i].e;
+      if (++spins > 9) {
+        clearInterval(timer);
+        var a = ANIMALS[i], l = LUCK[Math.floor(Math.random()*LUCK.length)];
+        document.getElementById('genName').textContent = a.n;
+        document.getElementById('genTags').innerHTML = '<span class="tag">'+a.v+'</span><span class="tag">✨ '+l+'</span>';
+        document.getElementById('genTip').textContent = a.t;
+      }
+    }, 70);
+  });
+
+  /* ---------- Zeichenfläche ---------- */
+  var grid = document.getElementById('gridCanvas'), draw = document.getElementById('drawCanvas');
+  var g = grid.getContext('2d'), d = draw.getContext('2d');
+  var W = 1000, H = 500, PX = 1000/30;
+  (function drawGrid(){
+    g.fillStyle = '#fff'; g.fillRect(0,0,W,H);
+    for (var xi=0, x=0; x<=W+1; xi++, x=xi*PX){ g.strokeStyle = xi%5===0 ? '#cfe6e5' : '#ecf4f3'; g.lineWidth = xi%5===0 ? 2 : 1; g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+    for (var yi=0, y=0; y<=H+1; yi++, y=yi*PX){ g.strokeStyle = yi%5===0 ? '#cfe6e5' : '#ecf4f3'; g.lineWidth = yi%5===0 ? 2 : 1; g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+    var fw = 25*PX, fh = 12*PX, fx = Math.round((W-fw)/2/PX)*PX, fy = Math.round((H-fh)/2/PX)*PX;
+    g.setLineDash([16,10]); g.strokeStyle = '#f26b4f'; g.lineWidth = 4; g.strokeRect(fx, fy, fw, fh); g.setLineDash([]);
+    g.fillStyle = '#f26b4f'; g.font = '800 38px Nunito, sans-serif'; g.fillText('mindestens 25 × 12 cm', fx+12, fy+44);
+    g.fillStyle = '#7a8b90'; g.font = '700 28px Nunito, sans-serif'; g.textAlign = 'right'; g.fillText('1 Kästchen = 1 cm', W-14, H-14); g.textAlign = 'left';
+  })();
+  var tool = 'pen', drawing = false, last = null, undo = [], SK = KEY+'-sketch';
+  try { var saved = localStorage.getItem(SK); if (saved){ var img = new Image(); img.onload = function(){ d.drawImage(img,0,0); }; img.src = saved; } } catch(e){}
+  function pos(e){ var r = draw.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height}; }
+  function line(a,b){
+    d.globalCompositeOperation = tool==='eraser' ? 'destination-out' : 'source-over';
+    d.strokeStyle = '#1f2d33'; d.lineWidth = tool==='eraser' ? 36 : 6; d.lineCap = 'round'; d.lineJoin = 'round';
+    d.beginPath(); d.moveTo(a.x,a.y); d.lineTo(b.x+0.01,b.y); d.stroke();
+  }
+  function pushUndo(){ try { undo.push(d.getImageData(0,0,W,H)); if (undo.length>25) undo.shift(); } catch(e){} }
+  function storeSketch(){ try { localStorage.setItem(SK, draw.toDataURL('image/png')); } catch(e){} }
+  draw.addEventListener('pointerdown', function(e){ e.preventDefault(); try{draw.setPointerCapture(e.pointerId);}catch(_){} pushUndo(); drawing = true; last = pos(e); line(last,last); });
+  draw.addEventListener('pointermove', function(e){ if(!drawing) return; var p = pos(e); line(last,p); last = p; });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ draw.addEventListener(ev, function(){ if(drawing){ drawing=false; storeSketch(); } }); });
+  document.querySelectorAll('[data-tool]').forEach(function(b){
+    b.addEventListener('click', function(){
+      tool = b.dataset.tool;
+      document.querySelectorAll('[data-tool]').forEach(function(x){ x.classList.toggle('active', x===b); x.classList.toggle('ghost', x!==b); });
+    });
+  });
+  document.getElementById('undoBtn').addEventListener('click', function(){ if (undo.length){ d.putImageData(undo.pop(),0,0); storeSketch(); } });
+  document.getElementById('clearBtn').addEventListener('click', function(){ pushUndo(); d.clearRect(0,0,W,H); storeSketch(); });
+  document.getElementById('saveBtn').addEventListener('click', function(){
+    var c = document.createElement('canvas'); c.width=W; c.height=H; var x = c.getContext('2d'); x.drawImage(grid,0,0); x.drawImage(draw,0,0);
+    var a = document.createElement('a'); a.download = 'mein-tier-entwurf.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- Vorstich-Animation ---------- */
+  var basteTimer = null;
+  function runBaste(){
+    var svg = document.getElementById('basteSvg');
+    var path = svg.querySelector('.baste-path'), grp = svg.querySelector('.baste-stitches'), needle = svg.querySelector('.needle');
+    clearTimeout(basteTimer); grp.innerHTML = '';
+    var L = path.getTotalLength(), STITCH = 9, GAP = 6, segs = [], s = 0;
+    while (s < L - 2){ segs.push([s, Math.min(s+STITCH, L)]); s += STITCH + GAP; }
+    needle.style.display = '';
+    var i = 0;
+    (function next(){
+      if (i >= segs.length){ needle.style.display = 'none'; return; }
+      var a = segs[i][0], b = segs[i][1], pts = [];
+      for (var t=a; t<=b; t+=1.5){ var p = path.getPointAtLength(t); pts.push(p.x.toFixed(1)+','+p.y.toFixed(1)); }
+      var pe = path.getPointAtLength(b); pts.push(pe.x.toFixed(1)+','+pe.y.toFixed(1));
+      var pl = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+      pl.setAttribute('points', pts.join(' ')); grp.appendChild(pl);
+      needle.setAttribute('transform','translate('+pe.x+' '+pe.y+')');
+      i++; basteTimer = setTimeout(next, 140);
+    })();
+  }
+  document.getElementById('basteBtn').addEventListener('click', runBaste);
+
+  /* ---------- Maschinennaht-Animation ---------- */
+  var seamRaf = null;
+  function runSeam(){
+    var svg = document.getElementById('seamSvg');
+    var path = svg.querySelector('.seam-path'), foot = svg.querySelector('.foot');
+    var ls = svg.querySelector('.lock-start'), le = svg.querySelector('.lock-end');
+    cancelAnimationFrame(seamRaf);
+    var L = path.getTotalLength();
+    path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+    ls.setAttribute('opacity','0'); le.setAttribute('opacity','0');
+    foot.style.display = '';
+    var t0 = null, DUR = 4200, LOCK = 500;
+    function frame(ts){
+      if (!t0) t0 = ts;
+      var el = ts - t0;
+      if (el > LOCK*0.6) ls.setAttribute('opacity','1');
+      var p = Math.max(0, Math.min(1, (el-LOCK)/DUR));
+      path.style.strokeDashoffset = L*(1-p);
+      var pt = path.getPointAtLength(L*p); foot.setAttribute('cx', pt.x); foot.setAttribute('cy', pt.y);
+      if (p >= 1){ le.setAttribute('opacity','1'); if (el > LOCK+DUR+LOCK){ foot.style.display='none'; return; } }
+      seamRaf = requestAnimationFrame(frame);
+    }
+    seamRaf = requestAnimationFrame(frame);
+  }
+  document.getElementById('seamBtn').addEventListener('click', runSeam);
+
+  /* ---------- Einschnitte ---------- */
+  document.getElementById('clipBtn').addEventListener('click', function(){
+    var c = document.querySelector('#cutSvg .clips'); c.style.display = c.style.display==='none' ? '' : 'none';
+  });
+
+  /* ---------- Füllmaterial ---------- */
+  var FILL = {
+    watte: '<h4>☁️ Watte</h4><ol class="howto"><li>Zupf kleine Stücke ab.</li><li>Zuerst in Ohren und Beine. Mit dem Stäbchen schieben.</li><li>Dann den Bauch füllen.</li></ol>',
+    granulat: '<h4>🫘 Granulat</h4><ol class="howto"><li>Prüfe: Ist die Naht dicht?</li><li>Roll einen Trichter aus Papier.</li><li>Öffnung nach oben halten. Langsam einfüllen.</li><li>Nicht ganz voll machen.</li></ol>',
+    mix: '<h4>⚖️ Beides</h4><ol class="howto"><li>Ohren, Beine, Kopf: Watte.</li><li>Bauch: Granulat. Mit Papiertrichter.</li><li>Zum Schluss etwas Watte vor die Öffnung. Dann rieselt nichts.</li></ol>'
+  };
+  function showFill(k){
+    if (!k) return;
+    document.querySelectorAll('#fillOpts button').forEach(function(b){ b.classList.toggle('sel', b.dataset.fill===k); });
+    var info = document.getElementById('fillInfo'); info.innerHTML = FILL[k]; info.style.display = '';
+  }
+  document.querySelectorAll('#fillOpts button').forEach(function(b){
+    b.addEventListener('click', function(){ state.fill = b.dataset.fill; save(); showFill(state.fill); });
+  });
+  showFill(state.fill);
+
+  /* ---------- Matratzenstich ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var ladder = {shown:0, pull:0, raf:null};
+  var X0 = 40, STEP = 24, RUNGS = 11;
+  var SEGS = (function(){
+    var segs = [], top = true;
+    for (var r=0; r<RUNGS; r++){
+      var x = X0 + r*STEP;
+      segs.push({type:'cross', x:x, fromTop:top});
+      if (r < RUNGS-1) segs.push({type:'inside', x1:x, x2:x+STEP, top:!top});
+      top = !top;
+    }
+    return segs;
+  })();
+  function el(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function renderLadder(){
+    var svg = document.getElementById('ladderSvg'); svg.innerHTML = '';
+    var topY = 52 + 26*ladder.pull, botY = 108 - 26*ladder.pull;
+    svg.appendChild(el('rect',{x:0,y:0,width:320,height:160,fill:'#fff'}));
+    svg.appendChild(el('rect',{x:0,y:0,width:320,height:topY,fill:'#f26b4f'}));
+    svg.appendChild(el('rect',{x:0,y:botY,width:320,height:160-botY,fill:'#f26b4f'}));
+    svg.appendChild(el('line',{x1:0,y1:topY,x2:320,y2:topY,stroke:'#c94f36','stroke-width':5,'stroke-linecap':'round'}));
+    svg.appendChild(el('line',{x1:0,y1:botY,x2:320,y2:botY,stroke:'#c94f36','stroke-width':5,'stroke-linecap':'round'}));
+    if (ladder.pull < .5){
+      var t1 = el('text',{x:8,y:20,'font-size':11,'font-weight':800,fill:'#fff'}); t1.textContent = 'Rand oben'; svg.appendChild(t1);
+      var t2 = el('text',{x:8,y:150,'font-size':11,'font-weight':800,fill:'#fff'}); t2.textContent = 'Rand unten'; svg.appendChild(t2);
+    }
+    var end = null;
+    for (var i=0; i<ladder.shown && i<SEGS.length; i++){
+      var s = SEGS[i];
+      if (s.type === 'cross'){
+        svg.appendChild(el('line',{x1:s.x,y1:topY,x2:s.x,y2:botY,stroke:'#04ADAD','stroke-width':2.4,'stroke-linecap':'round',opacity: 1-0.85*ladder.pull}));
+        end = {x:s.x, y: s.fromTop ? botY : topY};
+      } else {
+        var y = s.top ? topY : botY;
+        svg.appendChild(el('line',{x1:s.x1,y1:y,x2:s.x2,y2:y,stroke:'#036b6b','stroke-width':2,'stroke-dasharray':'4 3'}));
+        end = {x:s.x2, y:y};
+      }
+    }
+    if (ladder.shown === 0){
+      svg.appendChild(el('circle',{cx:X0,cy:topY,r:4,fill:'#1f2d33'}));
+      var tx = el('text',{x:X0+8,y:topY+16,'font-size':10,fill:'#1f2d33','font-weight':700}); tx.textContent = '← Start: von innen heraus'; svg.appendChild(tx);
+    } else if (end && ladder.pull === 0){
+      var n = el('g',{transform:'translate('+end.x+' '+end.y+')'});
+      n.appendChild(el('line',{x1:0,y1:0,x2:16,y2:-12,stroke:'#5b6b70','stroke-width':2.4,'stroke-linecap':'round'}));
+      svg.appendChild(n);
+    }
+    var cap = document.getElementById('ladderCap');
+    if (ladder.pull >= 1) cap.textContent = 'Angezogen: Die Naht ist fast unsichtbar!';
+    else if (ladder.shown === 0) cap.textContent = 'Die zwei Ränder der Öffnung';
+    else cap.textContent = 'Hinüber, ein Stück weiter, hinüber … wie eine Leiter.';
+  }
+  document.getElementById('ladderNext').addEventListener('click', function(){
+    if (ladder.pull > 0) return;
+    ladder.shown = Math.min(SEGS.length, ladder.shown + (ladder.shown===0 ? 1 : 2)); renderLadder();
+  });
+  document.getElementById('ladderPull').addEventListener('click', function(){
+    if (ladder.shown < 3) ladder.shown = SEGS.length;
+    cancelAnimationFrame(ladder.raf); var t0 = null, from = ladder.pull;
+    (function f(ts){ if(!t0) t0 = ts; var p = Math.min(1,(ts-t0)/1200); ladder.pull = from + (1-from)*(1-Math.pow(1-p,3)); renderLadder(); if (p<1) ladder.raf = requestAnimationFrame(f); })(performance.now());
+  });
+  document.getElementById('ladderReset').addEventListener('click', function(){ cancelAnimationFrame(ladder.raf); ladder.shown = 0; ladder.pull = 0; renderLadder(); });
+  renderLadder();
+
+  /* ---------- Bewertung & Texte ---------- */
+  var FACES = ['😕','🙂','🤩'];
+  document.querySelectorAll('.rating').forEach(function(r){
+    var id = r.dataset.crit;
+    FACES.forEach(function(f, idx){
+      var b = document.createElement('button'); b.type='button'; b.textContent = f; b.setAttribute('aria-label', ['noch nicht','gut','super'][idx]);
+      if (state.rating[id] === idx) b.classList.add('sel');
+      b.addEventListener('click', function(){ state.rating[id] = idx; save(); r.querySelectorAll('button').forEach(function(x,k){ x.classList.toggle('sel', k===idx); }); });
+      r.appendChild(b);
+    });
+  });
+  document.querySelectorAll('[data-text]').forEach(function(t){
+    var id = t.dataset.text; t.value = state.texts[id] || '';
+    t.addEventListener('input', function(){ state.texts[id] = t.value; save(); });
+  });
+  document.getElementById('resetAll').addEventListener('click', function(){
+    if (!window.confirm || window.confirm('Wirklich alles löschen?')){
+      try { localStorage.removeItem(KEY); localStorage.removeItem(SK); } catch(e){}
+      location.reload();
+    }
+  });
+
+  /* ---------- Start ---------- */
+  function onEnter(i){
+    if (entered[i]) return; entered[i] = true;
+    if (i === 4) setTimeout(runBaste, 400);
+    if (i === 5) setTimeout(runSeam, 400);
+  }
+  updateProgress();
+  go(state.current || 0, false);
+})();
+</script>
+</body>
+</html>
